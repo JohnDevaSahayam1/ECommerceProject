@@ -1,0 +1,40 @@
+﻿@model Ecommerce.Web.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+<div class="max-w-md mx-auto bg-white rounded-2xl shadow p-8">
+    <h1 class="text-2xl font-semibold mb-6">Create your account</h1>
+    <form method="post" class="space-y-4">
+        <div>
+            <label asp-for="Username" class="block text-sm mb-1"></label>
+            <input asp-for="Username" class="w-full border rounded-lg px-3 py-2" />
+            <span asp-validation-for="Username" class="text-red-600 text-sm"></span>
+        </div>
+        <div>
+            <label asp-for="Email" class="block text-sm mb-1"></label>
+            <input asp-for="Email" class="w-full border rounded-lg px-3 py-2" />
+            <span asp-validation-for="Email" class="text-red-600 text-sm"></span>
+        </div>
+        <div>
+            <label asp-for="FullName" class="block text-sm mb-1"></label>
+            <input asp-for="FullName" class="w-full border rounded-lg px-3 py-2" />
+            <span asp-validation-for="FullName" class="text-red-600 text-sm"></span>
+        </div>
+        <div>
+            <label asp-for="Password" class="block text-sm mb-1"></label>
+            <input asp-for="Password" type="password" class="w-full border rounded-lg px-3 py-2" />
+            <span asp-validation-for="Password" class="text-red-600 text-sm"></span>
+        </div>
+        <div>
+            <label class="block text-sm mb-1">Role</label>
+            <select asp-for="Role" class="w-full border rounded-lg px-3 py-2">
+                <option>Customer</option>
+                <option>Admin</option>
+            </select>
+        </div>
+        <button class="w-full bg-emerald-600 text-white rounded-lg py-2">Create account</button>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

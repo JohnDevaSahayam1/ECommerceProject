@@ -1,0 +1,40 @@
+﻿@model Ecommerce.Web.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+<div class="max-w-md mx-auto bg-white rounded-2xl shadow p-8">
+    <h1 class="text-2xl font-semibold mb-6">Welcome back</h1>
+    <form method="post" class="space-y-4">
+        <div>
+            <label asp-for="Username" class="block text-sm mb-1"></label>
+            <input asp-for="Username" class="w-full border rounded-lg px-3 py-2" />
+            <span asp-validation-for="Username" class="text-red-600 text-sm"></span>
+        </div>
+        <div>
+            <label asp-for="Password" class="block text-sm mb-1"></label>
+            <input asp-for="Password" type="password" class="w-full border rounded-lg px-3 py-2" />
+            <span asp-validation-for="Password" class="text-red-600 text-sm"></span>
+        </div>
+        <div class="flex items-center justify-between">
+            <label class="inline-flex items-center"><input asp-for="RememberMe" class="mr-2" /> Remember me</label>
+            <a class="text-sm text-blue-600 hover:underline">Forgot password?</a>
+        </div>
+        <button class="w-full bg-blue-600 text-white rounded-lg py-2">Login</button>
+        <div class="text-sm text-gray-600">
+            No account?
+            <a class="text-blue-600 hover:underline" asp-action="Register">Create one</a>
+        </div>
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="text-red-600 text-sm">
+                @foreach (var err in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <div>@err.ErrorMessage</div>
+                }
+            </div>
+        }
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

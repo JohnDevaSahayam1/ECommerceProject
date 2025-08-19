@@ -1,0 +1,6 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+<h2 class="text-2xl font-semibold mb-4">Dashboard</h2>
+<p>You are signed in as <strong>@User.Identity?.Name</strong>.</p>
+<p>Your roles: <em>@string.Join(", ", User.Claims.Where(c => c.Type == "http://schemas.microsoft.com/ws/2008/06/identity/claims/role").Select(c => c.Value))</em></p>
